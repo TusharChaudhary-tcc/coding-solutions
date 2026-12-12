@@ -11,18 +11,41 @@
  */
 class Solution {
 public:
-    bool helper(TreeNode* root, long long min, long long max){
+    // bool helper(TreeNode* root, long long min, long long max){
+    //     if(root==NULL){
+    //         return true;
+    //     }  
+    //     if(root->val<=min || root->val>=max){
+    //         return false;
+    //     }
+    //     return helper(root->left, min, root->val) && helper(root->right, root->val, max);
+    // }
+
+    void helper(TreeNode* root, vector<int> &inorder){
         if(root==NULL){
-            return true;
-        }  
-        if(root->val<=min || root->val>=max){
-            return false;
+            return;
         }
-        return helper(root->left, min, root->val) && helper(root->right, root->val, max);
+        helper(root->left, inorder);
+        inorder.push_back(root->val);
+        helper(root->right, inorder);
     }
     bool isValidBST(TreeNode* root) {
-        long long min=LLONG_MIN;
-        long long max=LLONG_MAX;
-        return helper(root, min, max);
+        // long long min=LLONG_MIN;
+        // long long max=LLONG_MAX;
+        // return helper(root, min, max);
+
+        vector<int> inorder;
+        helper(root, inorder);
+        int i=1;
+        while(i<inorder.size()){
+            int prev=inorder[i-1];
+            if(inorder[i]<=prev){
+                return false;
+            }
+            i++;
+        }
+
+        return true;
+
     }
 };
