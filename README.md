@@ -1,10 +1,12 @@
 <div align="center">
 
-# 🧠 Coding Solutions
+<img src="https://images.weserv.nl/?url=github.com/PushMyCode-HQ.png&w=140&h=140&mask=corners&mrad=28" width="70" height="70" alt="PushMyCode Logo" />
 
-![Total Solved](https://img.shields.io/badge/Total_Solved-44-blue?style=for-the-badge)
-![Streak](https://img.shields.io/badge/Streak-8_days-orange?style=for-the-badge)
-![Last Synced](https://img.shields.io/badge/Last_Synced-12--14--2026-green?style=for-the-badge)
+# Coding Solutions
+
+![Total Solved](https://img.shields.io/badge/Total_Solved-45-blue?style=for-the-badge)
+![Streak](https://img.shields.io/badge/Streak-9_days-orange?style=for-the-badge)
+![Last Synced](https://img.shields.io/badge/Last_Synced-2026--12--15-green?style=for-the-badge)
 
 > 🚀 Auto-synced by [**PushMyCode**](https://github.com/PushMyCode-HQ) — solve it, forget it, it's on GitHub.
 
@@ -16,16 +18,16 @@
 
 | Difficulty | Solved |
 |:---:|:---:|
-| 🟢 Easy | **19** |
+| 🟢 Easy | **20** |
 | 🟡 Medium | **24** |
 | 🔴 Hard | **1** |
-| **Total** | **44** |
+| **Total** | **45** |
 
 ## 🛠️ Languages
 
 | Language | Solutions |
 |:---:|:---:|
-| C++ | **44** |
+| C++ | **45** |
 
 ## 📂 Repository Structure
 
@@ -37,6 +39,8 @@
 │   └── hard/
 ├── hackerrank/
 ├── codechef/
+├── codeforces/
+├── codingninjas/
 └── gfg/
 ```
 
@@ -44,6 +48,6 @@
 
 <div align="center">
 
-*Last updated: 2026-12-14* · Powered by [**PushMyCode**](https://github.com/PushMyCode-HQ)
+*Last updated: 2026-12-15* · Powered by [**PushMyCode**](https://github.com/PushMyCode-HQ)
 
 </div>
