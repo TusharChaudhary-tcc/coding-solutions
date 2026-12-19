@@ -46,26 +46,27 @@ Explanation: The answer [[-2,4],[3,3]] would also be accepted.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 909 ms (beats 5.01%)  
-**Memory:** 242.8 MB (beats 5.01%)  
-**Submitted:** 2026-12-18T07:56:17.440Z  
+**Runtime:** 929 ms (beats 5.01%)  
+**Memory:** 242.8 MB (beats 5.24%)  
+**Submitted:** 2026-12-19T18:30:10.008Z  
 
 ```cpp
 class Solution {
 public:
-    static bool cmp(vector<int>A,vector<int>B)
-  {
-    int d1 = A[0] * A[0] + A[1] * A[1];
-    int d2 = B[0] * B[0] + B[1] * B[1];
-    return d1 < d2;
-     }
+    struct cmp{
+        bool operator()(vector<int> a, vector<int> b){
+            int d1=a[0]*a[0]+a[1]*a[1];
+            int d2=b[0]*b[0]+b[1]*b[1];
+            return d1<d2;
+        }
+    };
     vector<vector<int>> kClosest(vector<vector<int>>& points, int k) {
-        sort(points.begin(), points.end(), cmp);
-        vector<vector<int>>answer;
-        for(int i =0; i < k; i++)
-            answer.push_back(points[i]);
-            return answer;
-        
+        sort(points.begin(), points.end(), cmp{});
+        vector<vector<int>> ans;
+        for(int i=0; i<k; i++){
+            ans.push_back(points[i]);
+        }
+        return ans;
     }
 };
 ```
