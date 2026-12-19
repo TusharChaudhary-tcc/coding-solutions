@@ -40,20 +40,15 @@ Output: 4
 ## Solution
 
 **Language:** C++  
-**Runtime:** 54 ms (beats 13.96%)  
-**Memory:** 69.1 MB (beats 77.22%)  
-**Submitted:** 2026-12-17T06:02:09.380Z  
+**Runtime:** 50 ms (beats 20.36%)  
+**Memory:** 69 MB (beats 83.01%)  
+**Submitted:** 2026-12-19T17:29:22.336Z  
 
 ```cpp
 class Solution {
 public:
     static bool cmp(int a, int b){
-        if(a>b){
-            return true;
-        }
-        else{
-            return false;
-        }
+        return a>b;
     }
     int findKthLargest(vector<int>& nums, int k) {
         sort(nums.begin(), nums.end(), cmp);
