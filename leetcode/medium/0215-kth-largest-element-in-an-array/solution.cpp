@@ -1,12 +1,7 @@
 class Solution {
 public:
     static bool cmp(int a, int b){
-        if(a>b){
-            return true;
-        }
-        else{
-            return false;
-        }
+        return a>b;
     }
     int findKthLargest(vector<int>& nums, int k) {
         sort(nums.begin(), nums.end(), cmp);
