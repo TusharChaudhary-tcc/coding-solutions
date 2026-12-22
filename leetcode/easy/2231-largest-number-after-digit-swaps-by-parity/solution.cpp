@@ -10,25 +10,27 @@ public:
         }
         int n=check.size();
         reverse(check.begin(), check.end());
-        priority_queue<int> Even;
-        priority_queue<int> Odd;
+        vector<int> Even;
+        vector<int> Odd;
         for(int i=0; i<n; i++){
             if(check[i]%2==0){
-                Even.push(check[i]);
+                Even.push_back(check[i]);
             }
             else{
-                Odd.push(check[i]);
+                Odd.push_back(check[i]);
             }
         }
+        sort(Even.begin(), Even.end());
+        sort(Odd.begin(), Odd.end());
         for(int i=0; i<check.size(); i++){
             if(check[i]%2==0){
-                int x=Even.top();
-                Even.pop();
+                int x=Even.back();
+                Even.pop_back();
                 ans=(ans*10)+x;
             }
             else{
-                int y=Odd.top();
-                Odd.pop();
+                int y=Odd.back();
+                Odd.pop_back();
                 ans=(ans*10)+y;
             }
         }
