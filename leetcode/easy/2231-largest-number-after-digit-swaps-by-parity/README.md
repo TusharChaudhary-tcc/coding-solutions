@@ -46,7 +46,7 @@ Note that there may be other sequences of swaps but it can be shown that 87655 i
 **Language:** C++  
 **Runtime:** 1 ms (beats 38.39%)  
 **Memory:** 8.4 MB (beats 56.89%)  
-**Submitted:** 2026-12-22T16:52:45.061Z  
+**Submitted:** 2026-12-22T16:59:15.624Z  
 
 ```cpp
 class Solution {
@@ -61,25 +61,27 @@ public:
         }
         int n=check.size();
         reverse(check.begin(), check.end());
-        priority_queue<int> Even;
-        priority_queue<int> Odd;
+        vector<int> Even;
+        vector<int> Odd;
         for(int i=0; i<n; i++){
             if(check[i]%2==0){
-                Even.push(check[i]);
+                Even.push_back(check[i]);
             }
             else{
-                Odd.push(check[i]);
+                Odd.push_back(check[i]);
             }
         }
+        sort(Even.begin(), Even.end());
+        sort(Odd.begin(), Odd.end());
         for(int i=0; i<check.size(); i++){
             if(check[i]%2==0){
-                int x=Even.top();
-                Even.pop();
+                int x=Even.back();
+                Even.pop_back();
                 ans=(ans*10)+x;
             }
             else{
-                int y=Odd.top();
-                Odd.pop();
+                int y=Odd.back();
+                Odd.pop_back();
                 ans=(ans*10)+y;
             }
         }
