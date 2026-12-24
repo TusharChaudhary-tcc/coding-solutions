@@ -49,9 +49,9 @@ Output: [0]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 17.9 MB (beats 7.87%)  
-**Submitted:** 2026-12-24T17:48:00.591Z  
+**Runtime:** 1 ms (beats 15.39%)  
+**Memory:** 17.8 MB (beats 13.61%)  
+**Submitted:** 2026-12-24T17:56:10.001Z  
 
 ```cpp
 /**
@@ -67,13 +67,13 @@ Output: [0]
  */
 class Solution {
 public:
-    void Inorder(TreeNode* root, vector<int> &temp){
+    void Preorder(TreeNode* root, vector<int> &temp){
         if(root==NULL){
             return;
         }
         temp.push_back(root->val);
-        Inorder(root->left, temp);
-        Inorder(root->right, temp);
+        Preorder(root->left, temp);
+        Preorder(root->right, temp);
     }
     TreeNode* insert(TreeNode* curr, int data){
         curr->left=NULL;
@@ -86,7 +86,7 @@ public:
             return;
         }
         vector<int> temp;
-        Inorder(root, temp);
+        Preorder(root, temp);
         TreeNode* curr=root;
         curr->val=temp[0];
         int i=1;
