@@ -11,13 +11,13 @@
  */
 class Solution {
 public:
-    void Inorder(TreeNode* root, vector<int> &temp){
+    void Preorder(TreeNode* root, vector<int> &temp){
         if(root==NULL){
             return;
         }
         temp.push_back(root->val);
-        Inorder(root->left, temp);
-        Inorder(root->right, temp);
+        Preorder(root->left, temp);
+        Preorder(root->right, temp);
     }
     TreeNode* insert(TreeNode* curr, int data){
         curr->left=NULL;
@@ -30,7 +30,7 @@ public:
             return;
         }
         vector<int> temp;
-        Inorder(root, temp);
+        Preorder(root, temp);
         TreeNode* curr=root;
         curr->val=temp[0];
         int i=1;
