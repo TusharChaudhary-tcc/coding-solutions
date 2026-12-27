@@ -46,9 +46,9 @@ Explanation: Each element in nums is already 0 so no operations are needed.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 10.9 MB (beats 75.28%)  
-**Submitted:** 2026-12-27T16:52:15.953Z  
+**Runtime:** 1 ms (beats 25.85%)  
+**Memory:** 10.8 MB (beats 75.28%)  
+**Submitted:** 2026-12-27T16:54:23.948Z  
 
 ```cpp
 class Solution {
@@ -59,8 +59,9 @@ public:
 
         for(int i=0; i<nums.size(); i++){
             if(nums[i]!=0){
-                for(int j=i+1; j<nums.size(); j++){
-                    nums[j]=nums[j]-nums[i];
+                int curr=nums[i];
+                for(int j=i; j<nums.size(); j++){
+                    nums[j]=nums[j]-curr;
                 }
                 count++;
             }
