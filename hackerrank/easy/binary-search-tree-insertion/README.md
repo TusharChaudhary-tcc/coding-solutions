@@ -29,7 +29,7 @@ Return the root of the binary search tree after inserting the value into the tre
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-27T15:15:06.592Z  
+**Submitted:** 2026-12-27T15:22:42.480Z  
 
 ```cpp
 
@@ -50,22 +50,49 @@ class Node {
 };
 
 */
-
-
-
     Node * insert(Node * root, int data) {
+        Node* R=new Node(data);
         if(root==NULL){
-            return new Node(data);
+            return R;
         }
-        if(data<root->data){
-            root->left=insert(root->left, data);
+        Node* P=root;
+        Node* Q=NULL;
+        while(P!=NULL){
+            Q=P;
+            if(data<P->data){
+                P=P->left;
+            }
+            else if(data>P->data){
+                P=P->right;
+            }            
+            // else{
+            //     delete R;
+            //     return root;
+            // }
         }
-        if(data>root->data){
-            root->right=insert(root->right, data);
+        if(data<Q->data){
+            Q->left=R;
         }
-
+        else{
+            Q->right=R;
+        }
+        
         return root;
     }
+    
+    // Node * insert(Node * root, int data) {
+    //     if(root==NULL){
+    //         return new Node(data);
+    //     }
+    //     if(data<root->data){
+    //         root->left=insert(root->left, data);
+    //     }
+    //     if(data>root->data){
+    //         root->right=insert(root->right, data);
+    //     }
+
+    //     return root;
+    // }
 
 
 ```
