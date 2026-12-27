@@ -6,9 +6,8 @@ public:
 
         for(int i=0; i<nums.size(); i++){
             if(nums[i]!=0){
-                int curr=nums[i];
-                for(int j=i; j<nums.size(); j++){
-                    nums[j]=nums[j]-curr;
+                for(int j=i+1; j<nums.size(); j++){
+                    nums[j]=nums[j]-nums[i];
                 }
                 count++;
             }
