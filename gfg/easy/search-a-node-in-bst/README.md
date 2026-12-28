@@ -13,25 +13,21 @@ Input: root = [6, 2, 8, N, N, 7, 9], key = 8
     
 Output: true
 Explanation: 8 is present in the BST as right child of root.
-```
-
-```
+``` ```
 Input: root = [16, 12, 18, 10, N, 17, 19], key = 14
     
 Output: false
 Explanation: 14 is not present in the BST
 ```
 
-**Constraints:
-**1 ≤ number of nodes ≤ 3*104
-1 ≤ node->data, key ≤ 109
+ **Constraints:** 1 ≤ number of nodes ≤ 3*104 1 ≤ node->data, key ≤ 109
 
 ## Solution
 
 **Language:** C++  
-**Runtime:** N/A  
+**Runtime:** 0.02 s  
 **Memory:** N/A  
-**Submitted:** 2026-11-03T14:30:47.060Z  
+**Submitted:** 2026-12-28T06:48:44.778Z  
 
 ```cpp
 /* Definition for Node
@@ -60,9 +56,7 @@ class Solution {
         else if(key<root->data){
             return search(root->left, key);
         }
-        else{
-            return search(root->right, key);
-        }
+        return search(root->right, key);
     }
 };
 ```
