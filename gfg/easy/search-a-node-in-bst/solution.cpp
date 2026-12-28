@@ -24,8 +24,6 @@ class Solution {
         else if(key<root->data){
             return search(root->left, key);
         }
-        else{
-            return search(root->right, key);
-        }
+        return search(root->right, key);
     }
 };
