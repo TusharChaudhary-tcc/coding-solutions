@@ -35,25 +35,21 @@ Output: 1
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 7.7 MB  
-**Submitted:** 2027-01-01T18:16:47.197Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 7.9 MB (beats 63.70%)  
+**Submitted:** 2027-01-01T18:49:24.225Z  
 
 ```cpp
 class Solution {
 public:
-    int factorial(int n){
-        int fact=1;
+    int numTrees(int n) {
+        long long ans=1;
+
         for(int i=1; i<=n; i++){
-            fact*=i;
+            ans=ans * (n+i) / i;
         }
 
-        return fact;
-    }
-    int numTrees(int n) {
-        // Formula is (2n C n) /n+1        C is combination fromula nCr
-
-        return (factorial(2*n) / (factorial(n)*factorial(n)) ) / (n+1);
+        return ans / (n+1);
     }
 };
 ```
